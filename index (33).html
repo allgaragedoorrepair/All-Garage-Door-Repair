@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Garage Door Repair | Aurora, CO</title>
+<meta name="description" content="Garage door repair, replacement, installation and maintenance in Aurora, CO. Call 720-940-3948.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--bg2:#ffffff;--card:#ffffff;--gold:#e11d2e;--gold2:#ff5a66;--tx:#14161c;--mu:#5b6270;--ln:rgba(20,22,28,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+::-moz-selection{background:var(--gold);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+section{padding:90px 0;position:relative}
+.tag{color:var(--gold);letter-spacing:.25em;font-size:.75rem;text-transform:uppercase;font-weight:600}
+.title{font-size:clamp(2rem,4vw,3rem);margin:8px 0 14px}
+.sub{color:var(--mu);max-width:640px}
+.center{text-align:center}.center .sub{margin:auto}
+.btn{display:inline-block;padding:14px 30px;border-radius:50px;font-weight:600;background:linear-gradient(135deg,#ff3d4d,#b3121f);color:#fff;border:0;cursor:pointer;font-size:1rem;transition:.3s;box-shadow:0 10px 30px rgba(225,29,46,.3)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(225,29,46,.45)}
+.btn.o{background:transparent;border:1px solid var(--gold);color:var(--gold);box-shadow:none}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s .2s,visibility .8s .2s}
+#loader.off{opacity:0;visibility:hidden}
+#loader img{height:150px;animation:pop 1.4s ease both}
+#loader h2{font-size:1.6rem;letter-spacing:.15em;animation:pop 1.4s .2s ease both}
+#loader .bar{width:220px;height:3px;background:var(--ln);overflow:hidden;border-radius:3px}
+#loader .bar i{display:block;height:100%;width:0;background:var(--gold);animation:ld 1.6s ease forwards}
+@keyframes ld{to{width:100%}}
+@keyframes pop{from{opacity:0;transform:perspective(600px) rotateX(70deg) translateY(40px)}to{opacity:1;transform:none}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem}
+.brand img{height:58px;width:auto;object-fit:contain}
+.brand span b{color:var(--gold)}
+nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+nav a.l{padding:10px 16px;border-radius:30px;font-size:.93rem;color:var(--mu);transition:.3s;display:block}
+nav a.l:hover,nav a.l.on{color:var(--gold);background:rgba(225,29,46,.08)}
+.dd{position:relative}
+.dd .m{position:absolute;top:100%;left:0;min-width:240px;background:var(--bg2);border:1px solid var(--ln);border-radius:14px;padding:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
+.dd:hover .m{opacity:1;visibility:visible;transform:none}
+.dd .m a{display:block;padding:10px 14px;border-radius:10px;font-size:.92rem;color:var(--mu)}
+.dd .m a:hover,.dd .m a.on{background:rgba(225,29,46,.08);color:var(--gold)}
+.burger{display:none;background:none;border:0;color:var(--tx);font-size:1.8rem;cursor:pointer}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:14px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);font-size:1.1rem;max-width:520px;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stage{perspective:1100px;height:440px;display:flex;align-items:center;justify-content:center}
+.door{width:340px;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(8deg);transition:transform .15s;border:8px solid #1b1d26;border-radius:8px;background:#111;overflow:hidden;box-shadow:0 40px 80px rgba(20,22,28,.35),0 0 60px rgba(225,29,46,.25)}
+.door i{display:block;height:64px;border-bottom:3px solid #1b1d26;background:linear-gradient(180deg,#f04552,#b3121f);position:relative;transition:transform .2s linear}
+.door i:after{content:"";position:absolute;inset:10px 24px;border:1px solid rgba(255,255,255,.3);border-radius:4px}
+.hlogo{position:absolute;bottom:20px;right:0;width:120px;filter:drop-shadow(0 10px 20px #000);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.stats{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+.stats b{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--gold);display:block}
+.stats span{color:var(--mu);font-size:.85rem}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:50px}
+.card{background:#fff;border:1px solid var(--ln);box-shadow:0 12px 40px rgba(20,22,28,.07);border-radius:20px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s,border-color .3s,box-shadow .3s;will-change:transform}
+.card:hover{border-color:rgba(225,29,46,.5);box-shadow:0 25px 60px rgba(225,29,46,.18)}
+.card img.s{height:210px;width:100%;object-fit:cover;transition:transform .6s}
+.card:hover img.s{transform:scale(1.08)}
+.card .b{padding:24px}
+.card h3{font-size:1.35rem;margin-bottom:8px}
+.card p{color:var(--mu);font-size:.94rem;margin-bottom:16px}
+.card a.more{color:var(--gold);font-weight:600;font-size:.9rem}
+.ic{font-size:2rem;margin-bottom:12px}
+.pad{padding:28px}
+/* reveal */
+.rv{opacity:0;transform:perspective(900px) translateY(60px) rotateX(14deg);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{border-radius:22px;border:1px solid var(--ln);box-shadow:0 30px 70px rgba(20,22,28,.18)}
+.logobox{background:radial-gradient(circle,#fff,#ffe3e5);border:1px solid var(--ln);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:30px;min-height:360px}
+.logobox img{max-height:340px;width:auto;border:0;box-shadow:none;border-radius:0}
+.list{list-style:none;margin:18px 0 28px}
+.list li{padding:8px 0 8px 32px;position:relative;color:var(--mu)}
+.list li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:44px}
+.gal div{height:240px;border-radius:16px;overflow:hidden;border:1px solid var(--ln)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gal div:hover img{transform:scale(1.15) rotate(2deg)}
+/* reviews */
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.rev p{font-style:italic;color:var(--tx);margin-bottom:14px}
+.rev small{color:var(--mu)}
+/* faq */
+.faq{max-width:820px;margin:44px auto 0}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.q button{width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:20px 24px;font:600 1rem Inter;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.q button:after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1;transition:.3s}
+.q.open button:after{transform:rotate(45deg)}
+.q div{max-height:0;overflow:hidden;transition:.4s;color:var(--mu);padding:0 24px}
+.q.open div{max-height:200px;padding-bottom:20px}
+/* page hero */
+.ph{padding:170px 0 70px;text-align:center}
+.ph h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+.ph p{color:var(--mu);max-width:640px;margin:14px auto 0}
+/* contact */
+form{display:grid;gap:14px}
+input,textarea,select{width:100%;padding:15px 18px;background:#f7f7f9;border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:1rem Inter;outline:none;transition:.3s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.info p{margin-bottom:14px;color:var(--mu)}.info b{color:var(--tx);display:block}
+iframe{width:100%;border:0;border-radius:16px;height:320px}
+/* footer */
+footer{--tx:#fff;--mu:#b9bdc9;--ln:rgba(255,255,255,.12);color:#fff;background:#14161c;border-top:1px solid var(--ln);padding:64px 0 24px}
+.fg{display:grid;grid-template-columns:1.3fr .7fr 1.2fr 1.4fr;gap:34px}
+footer h4{font-family:'Playfair Display',serif;margin-bottom:14px;color:var(--gold)}
+footer li{list-style:none;margin-bottom:8px;color:var(--mu);font-size:.93rem}
+footer li a:hover{color:var(--gold)}
+footer img.fl{height:90px;width:auto;margin-bottom:12px}
+.copy{text-align:center;color:var(--mu);font-size:.85rem;margin-top:40px;padding-top:20px;border-top:1px solid var(--ln)}
+.call{position:fixed;right:20px;bottom:20px;z-index:90;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 0 0 0 rgba(225,29,46,.6);animation:pl 2s infinite}
+@keyframes pl{to{box-shadow:0 0 0 24px rgba(225,29,46,0)}}
+.page{display:none}.page.on{display:block;animation:fi .7s ease}
+@keyframes fi{from{opacity:0;transform:perspective(900px) rotateX(6deg) translateY(30px)}}
+@media(max-width:900px){
+.hero .wrap,.split,.fg{grid-template-columns:1fr}
+.stage{height:360px}.door{width:280px}
+.burger{display:block}
+nav{position:fixed;top:78px;left:0;right:0;background:var(--bg2);max-height:0;overflow:hidden;transition:.4s}
+nav.open{max-height:520px;border-bottom:1px solid var(--ln)}
+nav ul{flex-direction:column;align-items:stretch;padding:14px}
+.dd .m{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0}
+.brand span{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="loader"><img src="https://img1.wsimg.com/isteam/ip/6ed21816-b32e-4229-83e9-8a6182ac9684/blob-1f6b391.png/:/rs=w:291,h:388,cg:true,m/cr=w:291,h:388/qt=q:95" alt="All Garage Door Repair logo"><h2>ALL GARAGE DOOR REPAIR</h2><div class="bar"><i></i></div></div>
+
+<header>
+<div class="wrap nav">
+<a href="#home" class="brand"><img src="https://img1.wsimg.com/isteam/ip/6ed21816-b32e-4229-83e9-8a6182ac9684/blob-1f6b391.png/:/rs=w:291,h:388,cg:true,m/cr=w:291,h:388/qt=q:95" alt="Logo"><span>All Garage <b>Door Repair</b></span></a>
+<button class="burger" id="bg-btn" aria-label="Menu">☰</button>
+<nav id="nav"><ul>
+<li><a class="l" href="#home" data-p="home">Home</a></li>
+<li><a class="l" href="#about" data-p="about">About Us</a></li>
+<li class="dd"><a class="l" href="#repair" data-p="repair replacement maintenance">Services ▾</a>
+<div class="m"><a href="#repair" data-p="repair">Garage Door Repair</a><a href="#replacement" data-p="replacement">Garage Door Replacement</a><a href="#maintenance" data-p="maintenance">Garage Door Maintenance</a></div></li>
+<li><a class="l" href="#contact" data-p="contact">Contact Us</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+<section class="hero"><div class="wrap">
+<div>
+<span class="tag">Aurora, Colorado</span>
+<h1>Doors That Open With <em>Confidence</em>, Close With Security</h1>
+<p>All Garage Door Repair delivers precise repairs, elegant replacements and dependable maintenance, so your garage door runs smoothly and safely every single day.</p>
+<div class="cta"><a href="#services-home" class="btn" onclick="document.getElementById('services-home').scrollIntoView({behavior:'smooth'});return false">Explore Services</a><a href="tel:7209403948" class="btn o">Call 720-940-3948</a></div>
+<div class="stats"><div><b>100%</b><span>Quality Workmanship</span></div><div><b>3</b><span>Core Services</span></div><div><b>Mon–Fri</b><span>9AM – 5PM</span></div></div>
+</div>
+<div class="stage" id="stage"><div class="door" id="door"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<img class="hlogo" src="https://img1.wsimg.com/isteam/ip/6ed21816-b32e-4229-83e9-8a6182ac9684/blob-1f6b391.png/:/rs=w:291,h:388,cg:true,m/cr=w:291,h:388/qt=q:95" alt="All Garage Door Repair"></div>
+</div></section>
+
+<section id="services-home"><div class="wrap center">
+<span class="tag">Our Services</span><h2 class="title">Complete Garage Door Solutions</h2>
+<p class="sub">From a stubborn spring to a brand new door, our team handles it with care.</p>
+<div class="grid" id="svc-grid" style="text-align:left"></div>
+<div style="margin-top:44px"><a href="#repair" class="btn">Explore Services</a></div>
+</div></section>
+
+<section><div class="wrap split">
+<div class="rv"><span class="tag">About Us</span><h2 class="title">Craftsmanship You Can Trust</h2>
+<p class="sub">We are an Aurora-based team focused on repair, replacement, installation and garage door supply. Every job is built around quality workmanship, smooth operation and lasting performance.</p>
+<ul class="list"><li>Tailored solutions for every home</li><li>Clean, careful installation</li><li>Friendly, honest service</li></ul>
+<a href="#about" class="btn">More About Us</a></div>
+<div class="rv logobox"><img src="https://img1.wsimg.com/isteam/ip/6ed21816-b32e-4229-83e9-8a6182ac9684/blob-1f6b391.png/:/rs=w:291,h:388,cg:true,m/cr=w:291,h:388/qt=q:95" alt="All Garage Door Repair logo"></div>
+</div></section>
+
+<section><div class="wrap center">
+<span class="tag">Why Choose Us</span><h2 class="title">The All Garage Door Repair Difference</h2>
+<div class="grid" style="text-align:left">
+<div class="card pad rv"><div class="ic">🛠️</div><h3>Skilled Workmanship</h3><p>Precision repairs and installs done right the first time.</p></div>
+<div class="card pad rv"><div class="ic">🔒</div><h3>Secure &amp; Safe</h3><p>Doors that protect your family, vehicles and belongings.</p></div>
+<div class="card pad rv"><div class="ic">⚙️</div><h3>Smooth Operation</h3><p>Quiet, balanced movement with lasting performance.</p></div>
+<div class="card pad rv"><div class="ic">🤝</div><h3>Customer First</h3><p>Clear communication and solutions built around your needs.</p></div>
+</div></div></section>
+
+<section><div class="wrap center">
+<span class="tag">Gallery</span><h2 class="title">Our Work In Focus</h2>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section><div class="wrap center">
+<span class="tag">Customer Reviews</span><h2 class="title">What Aurora Homeowners Say</h2>
+<div class="grid" style="text-align:left">
+<div class="card pad rev rv"><div class="stars">★★★★★</div><p>“My door was off track and noisy. It now glides like new. Fast and professional.”</p><small>— Michael R., Aurora</small></div>
+<div class="card pad rev rv"><div class="stars">★★★★★</div><p>“They replaced our old door and the curb appeal is incredible. Neat work and fair pricing.”</p><small>— Sarah T., Aurora</small></div>
+<div class="card pad rev rv"><div class="stars">★★★★★</div><p>“Annual maintenance has saved us from surprise breakdowns. Highly recommended.”</p><small>— David K., Centennial</small></div>
+</div>
+<p style="margin-top:26px"><a href="https://maps.app.goo.gl/8tQ3BV95X2ZFAWvQ8" target="_blank" rel="noopener" class="btn o">See Reviews On Google</a></p>
+</div></section>
+
+<section><div class="wrap center">
+<span class="tag">FAQs</span><h2 class="title">Frequently Asked Questions</h2>
+<div class="faq" style="text-align:left" id="faq"></div>
+</div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about">
+<div class="ph wrap"><span class="tag">About Us</span><h1>Dependable Doors. Honest Service.</h1><p>Get to know the team keeping Aurora garages secure and running smoothly.</p></div>
+<section style="padding-top:20px"><div class="wrap split">
+<div class="logobox rv"><img src="https://img1.wsimg.com/isteam/ip/6ed21816-b32e-4229-83e9-8a6182ac9684/blob-1f6b391.png/:/rs=w:291,h:388,cg:true,m/cr=w:291,h:388/qt=q:95" alt="Logo"></div>
+<div class="rv"><h2 class="title">Who We Are</h2>
+<p class="sub" style="margin-bottom:14px">All Garage Door Repair provides dependable garage door services in Aurora, CO, specializing in repair, replacement, installation and garage door supply.</p>
+<p class="sub">Whether you need a new door, professional installation, damaged door repairs or a complete replacement, we deliver reliable solutions tailored to you. We focus on quality workmanship, smooth operation, lasting performance and customer satisfaction, helping homeowners keep their doors secure, functional and dependable year-round.</p></div>
+</div></section>
+<section><div class="wrap"><div class="grid">
+<div class="card pad rv"><div class="ic">🎯</div><h3>Our Mission</h3><p>Make every garage door safe, smooth and worry-free for the families we serve.</p></div>
+<div class="card pad rv"><div class="ic">👁️</div><h3>Our Vision</h3><p>To be Aurora’s most trusted name for garage door care.</p></div>
+<div class="card pad rv"><div class="ic">💎</div><h3>Our Values</h3><p>Quality, honesty, reliability and respect for your home.</p></div>
+</div><div class="center" style="margin-top:44px"><a href="#contact" class="btn">Get In Touch</a></div></div></section>
+</div>
+
+<!-- SERVICE TEMPLATE -->
+<div class="page" id="p-svc"></div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact">
+<div class="ph wrap"><span class="tag">Contact Us</span><h1>Let’s Get Your Door Working</h1><p>Call, message or visit us. We will respond during working hours, Monday to Friday.</p></div>
+<section style="padding-top:20px"><div class="wrap split" style="align-items:start">
+<div class="card pad rv"><h3 style="margin-bottom:18px">Request A Quote</h3>
+<form onsubmit="event.preventDefault();this.reset();alert('Thank you! We will contact you shortly.')">
+<input required placeholder="Your Name"><input required type="tel" placeholder="Phone Number"><input type="email" placeholder="Email Address">
+<select><option>Garage Door Repair</option><option>Garage Door Replacement</option><option>Garage Door Maintenance</option></select>
+<textarea rows="4" placeholder="How can we help?"></textarea><button class="btn">Send Message</button></form></div>
+<div class="rv info"><div class="card pad" style="margin-bottom:20px">
+<p><b>📍 Address</b>2082 S Helena St, Aurora, CO 80013, United States</p>
+<p><b>📞 Phone</b><a href="tel:7209403948">720-940-3948</a></p>
+<p><b>✉️ Email</b>info@allgaragedoorrepair.com</p>
+<p><b>🕘 Working Hours</b>Mon – Fri: 9:00 AM – 5:00 PM</p></div>
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2926.782579621981!2d-104.8071141!3d39.6784518!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876c89eb0e418f1d%3A0x2e411e754f356a79!2sAll%20Garage%20Door%20Repair!5e1!3m2!1sen!2s!4v1796156321059!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><div class="fg">
+<div><img class="fl" src="https://img1.wsimg.com/isteam/ip/6ed21816-b32e-4229-83e9-8a6182ac9684/blob-1f6b391.png/:/rs=w:291,h:388,cg:true,m/cr=w:291,h:388/qt=q:95" alt="Logo"><p style="color:var(--mu);font-size:.93rem">Dependable garage door repair, replacement, installation and supply in Aurora, CO.</p></div>
+<div><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#repair">Services</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h4>Services</h4><ul><li><a href="#repair">Garage Door Repair</a></li><li><a href="#replacement">Garage Door Replacement</a></li><li><a href="#maintenance">Garage Door Maintenance</a></li></ul></div>
+<div><h4>Contact Information</h4><ul><li>📍 2082 S Helena St, Aurora, CO 80013</li><li>📞 <a href="tel:7209403948">720-940-3948</a></li><li>✉️ info@allgaragedoorrepair.com</li><li>🕘 Mon–Fri, 9:00 AM – 5:00 PM</li></ul></div>
+</div>
+<div style="margin-top:34px"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2926.782579621981!2d-104.8071141!3d39.6784518!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876c89eb0e418f1d%3A0x2e411e754f356a79!2sAll%20Garage%20Door%20Repair!5e1!3m2!1sen!2s!4v1796156321059!5m2!1sen!2s" style="height:240px" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="copy">© <span id="yr"></span> All Garage Door Repair. All rights reserved.</div></div></footer>
+<a class="call" href="tel:7209403948" aria-label="Call us">📞</a>
+
+<script>
+const S={
+repair:{n:'Garage Door Repair',img:'https://avatars.mds.yandex.net/i?id=938ba0c86f77bcd27a29007d855be359088ca447-2415700-images-thumbs&n=13',d:'Fast, reliable fixes for broken springs, off-track doors, noisy rollers and faulty openers.',
+l:'Broken spring and cable repair|Off-track door correction|Roller, hinge and panel repair|Opener and sensor troubleshooting|Dented or damaged panel repair',
+t:'A garage door that sticks, shakes or refuses to move is more than an annoyance, it is a safety risk. Our technicians diagnose the real cause and restore smooth, balanced operation with quality parts and careful workmanship.'},
+replacement:{n:'Garage Door Replacement',img:'https://avatars.mds.yandex.net/i?id=664c1c1151651f963d53e9cdedf9bd176db3ab18-5435026-images-thumbs&n=13',d:'Upgrade your home with a new, durable and beautifully finished garage door, professionally installed.',
+l:'Wide range of styles and materials|Garage door supply and installation|Insulated options for comfort|Old door removal and disposal|Perfect fit and finish'},
+maintenance:{n:'Garage Door Maintenance',img:'https://avatars.mds.yandex.net/i?id=21e851ddd9ae5d7433a9d9436ce9b343b93bc442-3726110-images-thumbs&n=13',d:'Routine tune-ups that prevent breakdowns, reduce noise and extend the life of your door.',
+l:'Lubrication of moving parts|Spring and cable inspection|Balance and safety reverse testing|Track, roller and hardware tightening|Weather seal check'}};
+S.replacement.t='Time for a fresh look or a more secure door? We help you choose the right design and handle professional installation from start to finish, so your new door looks stunning and performs for years.';
+S.maintenance.t='Regular care is the smartest way to avoid costly emergencies. Our maintenance visits keep every component adjusted, lubricated and safe, so your door works quietly year after year.';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#svc-grid').innerHTML=Object.entries(S).map(([k,v])=>`<div class="card rv"><img class="s" src="${v.img}" alt="${v.n}"><div class="b"><h3>${v.n}</h3><p>${v.d}</p><a class="more" href="#${k}">Learn More →</a></div></div>`).join('');
+const imgs=Object.values(S).map(v=>v.img);
+$('#gal').innerHTML=[0,1,2,1,2,0].map(i=>`<div class="rv"><img src="${imgs[i]}" alt="Garage door work" loading="lazy"></div>`).join('');
+const F=[['What areas do you serve?','We are based at 2082 S Helena St in Aurora, CO and serve Aurora and nearby communities.'],['What are your working hours?','We are open Monday to Friday, 9:00 AM to 5:00 PM.'],['Do you offer new garage door installation?','Yes. We supply and install new garage doors, and can also replace your existing door completely.'],['How often should I service my door?','We recommend a professional maintenance visit at least once a year.'],['How can I get a quote?','Call 720-940-3948 or use our contact form and we will get back to you.']];
+$('#faq').innerHTML=F.map(f=>`<div class="q"><button>${f[0]}</button><div>${f[1]}</div></div>`).join('');
+$('#faq').onclick=e=>{if(e.target.tagName=='BUTTON')e.target.parentElement.classList.toggle('open')};
+$('#yr').textContent=new Date().getFullYear();
+function route(){
+ let h=location.hash.slice(1)||'home',id='p-'+h;
+ if(S[h]){const v=S[h];$('#p-svc').innerHTML=`<div class="ph wrap"><span class="tag">Our Services</span><h1>${v.n}</h1><p>${v.d}</p></div>
+ <section style="padding-top:20px"><div class="wrap split"><img class="rv" src="${v.img}" alt="${v.n}"><div class="rv"><h2 class="title">${v.n} In Aurora, CO</h2><p class="sub">${v.t}</p><ul class="list">${v.l.split('|').map(x=>`<li>${x}</li>`).join('')}</ul><div class="cta"><a href="#contact" class="btn">Get A Free Quote</a><a href="tel:7209403948" class="btn o">720-940-3948</a></div></div></div></section>
+ <section><div class="wrap center"><span class="tag">Other Services</span><div class="grid" style="text-align:left">${Object.entries(S).filter(([k])=>k!=h).map(([k,x])=>`<div class="card rv"><img class="s" src="${x.img}" alt="${x.n}"><div class="b"><h3>${x.n}</h3><p>${x.d}</p><a class="more" href="#${k}">Learn More →</a></div></div>`).join('')}</div></div></section>`;id='p-svc'}
+ if(!$('#'+id)){id='p-home';h='home'}
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id==id));
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p.split(' ').includes(h)));
+ $('#nav').classList.remove('open');scrollTo(0,0);observe();
+}
+let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.page.on .rv').forEach(el=>io.observe(el));tilt()}
+function tilt(){$$('.page.on .card').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`};c.onmouseleave=()=>c.style.transform=''})}
+addEventListener('hashchange',route);route();
+$('#bg-btn').onclick=()=>$('#nav').classList.toggle('open');
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('off'),1900));
+/* door lifts on scroll + mouse tilt */
+const door=$('#door'),panels=$$('#door i');let mx=0,my=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+/* 3D tunnel background */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],sy=0,cur=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<260;i++)pts.push({x:(Math.random()-.5)*2400,y:(Math.random()-.5)*2400,z:Math.random()*1500});
+addEventListener('scroll',()=>sy=scrollY);
+function draw(){
+ cur+=(sy-cur)*.08;
+ cx.fillStyle='#fff6f6';cx.fillRect(0,0,W,H);
+ const g=cx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.7);g.addColorStop(0,'rgba(225,29,46,.09)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const sp=1.2+Math.abs(sy-cur)*.12,ox=mx*120,oy=my*120;
+ /* grid floor */
+ cx.strokeStyle='rgba(225,29,46,.16)';cx.lineWidth=1;
+ for(let i=-10;i<=10;i++){cx.beginPath();cx.moveTo(W/2+i*40+ox,H*.62);cx.lineTo(W/2+i*420+ox,H);cx.stroke()}
+ const off=(cur*.6)%60;
+ for(let j=0;j<12;j++){const t=Math.pow((j*60+off)/720,2),y=H*.62+t*H*.38;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+ for(const p of pts){p.z-=sp;if(p.z<1){p.z=1500;p.x=(Math.random()-.5)*2400;p.y=(Math.random()-.5)*2400}
+  const k=500/p.z,x=W/2+p.x*k+ox,y=H/2+p.y*k+oy,s=Math.max(.4,(1-p.z/1500)*2.6);
+  cx.fillStyle=`rgba(${p.x>0?'225,29,46':'40,40,55'},${1-p.z/1500})`;cx.fillRect(x,y,s,s)}
+ /* hero door */
+ if(door){const lift=Math.min(1,cur/500);door.style.transform=`rotateY(${-24+mx*30}deg) rotateX(${8-my*20}deg)`;panels.forEach((p,i)=>p.style.transform=`translateY(${-lift*(i+1)*10}px) scaleY(${1-lift*.12})`);}
+ requestAnimationFrame(draw)}
+draw();
+</script>
+</body>
+</html>
